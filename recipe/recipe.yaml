@@ -22,7 +22,7 @@ source:
     target_directory: stringzilla
 
 build:
-  number: 0
+  number: 1
   skip:
     - win
   script:
@@ -34,6 +34,11 @@ build:
 
 requirements:
   build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - numpy
     - ${{ compiler('cxx') }}
     - ${{ stdlib('c') }}
   host:
